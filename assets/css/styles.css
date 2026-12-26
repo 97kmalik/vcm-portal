@@ -636,3 +636,8 @@ body { letter-spacing: 0.005em; }
 .pick small { display: block; color: var(--muted); font-size: 0.92rem; margin: 4px 0 0 26px; }
 @media (max-width: 640px) { .pick { grid-template-columns: 1fr; } }
 .form h2 { font-size: 1.5rem; margin: 26px 0 0; }
+
+/* Waco detail note */
+.waco-note { margin-top: 28px; max-width: 78ch; font-size: 0.86rem; color: var(--muted-dark); }
+.waco-note a { text-decoration: underline; }
+#waco { scroll-margin-top: 80px; }

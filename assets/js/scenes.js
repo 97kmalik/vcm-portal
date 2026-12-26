@@ -282,7 +282,7 @@
       });
       anim(nj, 0.23, 0.27, 'fade', { out: [0.43, 0.47] });
 
-      // 03 Texas: the $2B initiative
+      // 03 Texas: the $1B initiative
       var toWaco = path('M' + JC[0] + ' ' + JC[1] + ' Q 640 140 ' + WACO[0].toFixed(1) + ' ' + WACO[1].toFixed(1), 'ps-gold', arcs);
       anim(toWaco, 0.46, 0.56, 'draw');
       var dot = g(arcs); circle(0, 0, 3, 'ps-fill-ivory', dot);
@@ -294,7 +294,7 @@
       text(44, 14, 'Sports-anchored mixed-use initiative', 'ps-row', wx2);
       text(44, 40, 'MIDDLE EAST CAPITAL ADVISOR', 'ps-label', wx2);
       anim(wx2, 0.53, 0.57, 'fade', { out: [0.7, 0.74] });
-      anim(big, 0.54, 0.6, 'count', { to: 2, dec: 0, pre: '$', suf: 'B' });
+      anim(big, 0.54, 0.6, 'count', { to: 1, dec: 0, pre: '$', suf: 'B' });
 
       // 04 Global capital from the Gulf
       anim(path('M' + GULF[0] + ' ' + GULF[1] + ' Q 820 110 ' + WACO[0].toFixed(1) + ' ' + WACO[1].toFixed(1), 'ps-gold-soft', arcs), 0.66, 0.77, 'draw');
@@ -311,7 +311,7 @@
       text(20, 80, 'AGGREGATE PROJECT VALUE', 'ps-label', st);
       text(20, 100, 'Six signature projects in NJ and TX', 'ps-small', st);
       anim(st, 0.84, 0.88);
-      anim(agg, 0.84, 0.94, 'count', { to: 2.2, dec: 1, pre: '$', suf: 'B+' });
+      anim(agg, 0.84, 0.94, 'count', { to: 1.2, dec: 1, pre: '$', suf: 'B+' });
 
       return {
         bounds: [0, 0.2, 0.45, 0.65, 0.82],
@@ -451,7 +451,7 @@
       anim(head, 0.02, 0.96, 'along', { path: ln });
       var ms = [['Luxury Residence', 'UNION COUNTY · $1.2MM'], ['Ultra-Luxury Residence', 'SHORT HILLS · $5.5MM NET'], ['Veridian JC', 'QOZ · $9.5MM EXIT'],
                 ['Green Serenity Living', '288 GRAND ST · GREEN'], ['Workforce Housing', 'FOR LOCAL HEROES'], ['Golden 100', 'JERSEY CITY · $185MM'],
-                ['Middle East Advisor', 'PROPERTIZE VENTURES'], ['Sports-Anchored District', 'WACO, TX · $2B']];
+                ['Middle East Advisor', 'PROPERTIZE VENTURES'], ['Sports-Anchored District', 'WACO, TX · $1B']];
       ms.forEach(function (m, i) {
         var mx = 300 + i * 270, my = yAt(mx), s = 0.02 + 0.94 * (mx - X0) / (X1 - X0);
         anim(line(mx, my, mx, my - 110, 'ps-gold-soft', marks), s, s + 0.03, 'draw');
