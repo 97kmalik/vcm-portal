@@ -95,7 +95,7 @@
       var voyage = path('M70 470 C 150 230, 330 170, 478 262', 'ps-gold', sea);
       anim(voyage, 0.04, 0.18, 'draw');
       anim(circle(70, 470, 5, 'ps-fill-soft', sea), 0.02, 0.05, 'grow');
-      var b1 = board(g(lab), 70, 470); text(-18, 30, 'INTERNATIONAL CAPITAL', 'ps-label', b1);
+      var b1 = board(g(lab), 70, 470); text(-18, 30, 'INVESTORS & CLIENTS', 'ps-label', b1);
       anim(b1, 0.03, 0.07, 'fade', { out: [0.3, 0.36] });
       var trav = g(sea); circle(0, 0, 10, 'ps-halo', trav); circle(0, 0, 4, 'ps-fill-ivory', trav);
       anim(trav, 0.04, 0.18, 'along', { path: voyage, hideEnd: true });
@@ -183,7 +183,7 @@
       }
       anim(ticks, 0, 0.06, 'fn', { fn: function (k, p) { ticks.setAttribute('transform', 'rotate(' + (p * 60).toFixed(2) + ' ' + cx + ' ' + cy + ')'); ticks.style.opacity = k; } });
 
-      var segs = [['Acquisition', 'BUY & SELL'], ['Zoning & Approvals', 'ENTITLEMENTS'], ['Debt & Equity', 'CAPITAL MARKETS'], ['Middle East Capital', 'CROSS-BORDER'],
+      var segs = [['Acquisition', 'BUY & SELL'], ['Zoning & Approvals', 'ENTITLEMENTS'], ['Debt & Equity', 'CAPITAL MARKETS'], ['Capital Advisory', 'CROSS-BORDER'],
                   ['Ground-Up Development', 'CONSTRUCTION'], ['Leasing & Sales', 'OPERATIONS'], ['Syndication', 'CO-INVESTMENT'], ['Strategic Advisory', 'COUNSEL']];
       var times = [[0.04, 0.16], [0.19, 0.32], [0.35, 0.44], [0.46, 0.55], [0.57, 0.72], [0.75, 0.83], [0.84, 0.91], [0.92, 0.985]];
       segs.forEach(function (sg, i) {
@@ -219,7 +219,7 @@
       return { bounds: [0, 0.18, 0.34, 0.56, 0.74], cams: [[0, [250, 70, 500, 480]], [0.6, [90, 20, 820, 580]], [1, [60, 0, 880, 620]]] };
     },
 
-    // PORTFOLIO: from New Jersey to Texas, with capital from the Gulf
+    // PORTFOLIO: from New Jersey to Texas, with investors from home and abroad
     portfolio: function () {
       function pj(lon, lat) { return [(lon + 125) * 16 + 20, (50 - lat) * 20 + 40]; }
       var US = [[-124.7, 48.4], [-124.0, 46.3], [-124.2, 43.0], [-124.4, 40.4], [-123.0, 38.0], [-120.6, 34.6], [-117.1, 32.5], [-114.7, 32.7], [-111.0, 31.3], [-108.2, 31.3],
@@ -239,7 +239,7 @@
       }
       var bg = g(), map = g(), arcs = g(), pins = g(), lab = g();
       dotGrid(bg, -900, -600, 2900, 1800, 30);
-      var JC = pj(-74.05, 40.72), WACO = pj(-97.15, 31.55), GULF = [1100, 250];
+      var JC = pj(-74.05, 40.72), WACO = pj(-97.15, 31.55), ABROAD = [1100, 250], WEST = pj(-118.2, 34.05);
 
       // 01 National footprint: the map reveals outward from Jersey City
       var clip = node('clipPath', { id: 'pfReveal' }, A.defs);
@@ -296,13 +296,15 @@
       anim(wx2, 0.53, 0.57, 'fade', { out: [0.7, 0.74] });
       anim(big, 0.54, 0.6, 'count', { to: 1, dec: 0, pre: '$', suf: 'B' });
 
-      // 04 Global capital from the Gulf
-      anim(path('M' + GULF[0] + ' ' + GULF[1] + ' Q 820 110 ' + WACO[0].toFixed(1) + ' ' + WACO[1].toFixed(1), 'ps-gold-soft', arcs), 0.66, 0.77, 'draw');
-      anim(path('M' + GULF[0] + ' ' + GULF[1] + ' Q 980 190 ' + JC[0].toFixed(1) + ' ' + JC[1].toFixed(1), 'ps-gold-soft', arcs), 0.68, 0.75, 'draw');
-      var gl = board(g(lab), GULF[0], GULF[1]);
-      rect(-176, -50, 168, 32, 'ps-panel', gl, 3); text(-162, -29, 'FROM THE GULF →', 'ps-label-ivory', gl);
+      // 04 Investors, domestic and international
+      anim(path('M' + ABROAD[0] + ' ' + ABROAD[1] + ' Q 820 110 ' + WACO[0].toFixed(1) + ' ' + WACO[1].toFixed(1), 'ps-gold-soft', arcs), 0.66, 0.77, 'draw');
+      anim(path('M' + ABROAD[0] + ' ' + ABROAD[1] + ' Q 980 190 ' + JC[0].toFixed(1) + ' ' + JC[1].toFixed(1), 'ps-gold-soft', arcs), 0.68, 0.75, 'draw');
+      anim(path('M' + WEST[0].toFixed(1) + ' ' + WEST[1].toFixed(1) + ' Q ' + ((WEST[0] + WACO[0]) / 2).toFixed(1) + ' ' + (WACO[1] - 90).toFixed(1) + ' ' + WACO[0].toFixed(1) + ' ' + WACO[1].toFixed(1), 'ps-gold-soft', arcs), 0.66, 0.76, 'draw');
+      anim(circle(WEST[0], WEST[1], 5, 'ps-fill-gold', arcs), 0.66, 0.69, 'grow');
+      var gl = board(g(lab), ABROAD[0], ABROAD[1]);
+      rect(-196, -50, 188, 32, 'ps-panel', gl, 3); text(-182, -29, 'INVESTORS & CLIENTS', 'ps-label-ivory', gl);
       anim(gl, 0.66, 0.7);
-      anim(circle(GULF[0], GULF[1], 5, 'ps-fill-gold', arcs), 0.66, 0.69, 'grow');
+      anim(circle(ABROAD[0], ABROAD[1], 5, 'ps-fill-gold', arcs), 0.66, 0.69, 'grow');
 
       // 05 Portfolio value
       var st = board(g(lab), 40, 470);
@@ -343,7 +345,7 @@
       }
       var pro = [['ARCHITECTS', 315], ['LAND USE ATTORNEYS', 45], ['ENGINEERS', 135], ['ACCOUNTANTS', 225]];
       pro.forEach(function (n, i) { nodeAt(150, n[1], n[0], 0.2 + i * 0.03); });
-      var cap = [['LENDERS', 290], ['FAMILY OFFICES', 326], ['PROPERTIZE VENTURES', 0, true], ['INSTITUTIONS', 34], ['GULF CAPITAL', 70]];
+      var cap = [['LENDERS', 290], ['FAMILY OFFICES', 326], ['PROPERTIZE VENTURES', 0, true], ['INSTITUTIONS', 34], ['INVESTORS', 70]];
       var cp = cap.map(function (n, i) { return nodeAt(250, n[1], n[0], 0.4 + i * 0.03, n[2]); });
       for (var i = 0; i < cp.length - 1; i++) anim(line(cp[i][0], cp[i][1], cp[i + 1][0], cp[i + 1][1], 'ps-link-dim', links), 0.54, 0.6, 'draw');
       var del = [['CONTRACTORS', 104], ['ZONING & PERMITTING', 140], ['MEDIA', 180], ['BROKERS', 220], ['MANAGEMENT', 256]];
