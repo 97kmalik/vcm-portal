@@ -34,10 +34,11 @@
         <li><a href="leadership.html">Leadership</a></li>
         <li><a href="investors.html">Capital Partners</a></li>
         <li><a href="news.html">News</a></li>
+        <li class="mobile-only"><a href="portal.html">Client Access</a></li>
         <li class="mobile-only"><a href="contact.html">Private Inquiries</a></li>
       </ul>
     </nav>
-    <a class="nav-cta" href="contact.html">Private Inquiries</a>
+    <div class="nav-actions"><a class="nav-access" href="portal.html">Client Access</a><a class="nav-cta" href="contact.html">Private Inquiries</a></div>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -74,6 +75,22 @@
         <div class="hero-actions">
           <a class="btn" href="contact.html">Request an Introduction <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost" href="portfolio.html">Selected Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skyline" aria-label="Who we work with">
+    <div class="skyline-stage">
+      <canvas id="skyline" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="eyebrow">Who We Work With</p>
+        <h2>Come in. How can we help?</h2>
+        <div class="doors">
+          <a class="door" href="intake.html?type=investor"><h3>Investors</h3><p>New and returning investors, family offices and institutions.</p><span class="link-arrow">Invest with us &rarr;</span></a>
+          <a class="door" href="intake.html?type=capital"><h3>Debt &amp; Equity</h3><p>Owners and sponsors raising capital for a project.</p><span class="link-arrow">Raise capital &rarr;</span></a>
+          <a class="door" href="intake.html?type=advisory"><h3>Advisory Clients</h3><p>Feasibility, zoning, approvals and development.</p><span class="link-arrow">Get advice &rarr;</span></a>
+          <a class="door" href="portal.html"><h3>Current Clients</h3><p>Your investments, documents and direct line to us.</p><span class="link-arrow">Client access &rarr;</span></a>
         </div>
       </div>
     </div>
@@ -201,12 +218,13 @@
       </div>
       <div><h4>The Firm</h4><ul><li><a href="about.html">About</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="news.html">News</a></li></ul></div>
       <div><h4>Expertise</h4><ul><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="investors.html">Capital Partners</a></li></ul></div>
-      <div><h4>Private Inquiries</h4><ul><li><a href="mailto:info@vitalcm.com">info@vitalcm.com</a></li><li><a href="contact.html">Request an introduction</a></li></ul></div>
+      <div><h4>Private Inquiries</h4><ul><li><a href="mailto:info@vitalcm.com">info@vitalcm.com</a></li><li><a href="contact.html">Request an introduction</a></li><li><a href="intake.html">Client intake</a></li><li><a href="portal.html">Client access</a></li></ul></div>
     </div>
     <p class="disclaimer">This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security or investment. Any such offer will be made only through definitive offering documents to qualified investors. Past performance and project valuations are not indicative of future results. Khawar Malik is a licensed Realtor in the State of New Jersey.</p>
     <div class="footer-bottom"><span>&copy; <span id="year">2026</span> Vital Capital Markets. All rights reserved.</span><span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="mailto:info@vitalcm.com">info@vitalcm.com</a></span></div>
   </div>
 </footer>
 <script src="assets/js/scene.js" defer></script>
+<script src="assets/js/skyline.js" defer></script>
 </body>
 </html>

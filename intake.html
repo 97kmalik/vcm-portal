@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.vitalcm.com/intake">
+  <meta property="og:url" content="https://www.vitalcm.com/intake">
+  <meta property="og:image" content="https://www.vitalcm.com/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Client Intake | Vital Capital Markets</title>
+  <meta name="description" content="Tell Vital Capital Markets about your investment, financing, advisory or property needs.">
+  <meta property="og:title" content="Client Intake | Vital Capital Markets">
+  <meta property="og:description" content="Tell Vital Capital Markets about your investment, financing, advisory or property needs.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Vital Capital Markets home"><span class="logo-mark">VCM</span><span class="logo-name">Vital Capital Markets</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="about.html">The Firm</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+        <li><a href="investors.html">Capital Partners</a></li>
+        <li><a href="news.html">News</a></li>
+        <li class="mobile-only"><a href="portal.html">Client Access</a></li>
+        <li class="mobile-only"><a href="contact.html">Private Inquiries</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions"><a class="nav-access" href="portal.html">Client Access</a><a class="nav-cta" href="contact.html">Private Inquiries</a></div>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="access-hero">
+    <div class="wrap">
+      <p class="eyebrow">Client Intake</p>
+      <h1>Tell us what you are working on.</h1>
+      <p class="lead">A few questions help us bring the right person to the first conversation. Every inquiry is read personally and held in confidence.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap" style="max-width:900px">
+      <!-- No form server: intake.js turns this form into an email addressed to info@vitalcm.com. -->
+      <form class="form" id="intake" action="mailto:info@vitalcm.com" method="POST" enctype="text/plain">
+        <fieldset class="pick full"><legend>How can we help?</legend>
+          <label><input type="radio" name="type" value="investor" checked><strong>Invest with VCM</strong><small>New and current investors, family offices and institutions</small></label>
+          <label><input type="radio" name="type" value="capital"><strong>Raise debt or equity</strong><small>Owners and sponsors with a project to finance</small></label>
+          <label><input type="radio" name="type" value="advisory"><strong>Advisory or development</strong><small>Feasibility, zoning, approvals, permits and ground-up projects</small></label>
+          <label><input type="radio" name="type" value="property"><strong>Buy, sell or lease property</strong><small>Owners, buyers and tenants</small></label>
+        </fieldset>
+        <h2 class="full">About you</h2>
+        <div class="field"><label for="i-first">First name</label><input id="i-first" name="first_name" autocomplete="given-name" required></div>
+        <div class="field"><label for="i-last">Last name</label><input id="i-last" name="last_name" autocomplete="family-name" required></div>
+        <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="i-phone">Phone (optional)</label><input id="i-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="i-org">Company or family office (optional)</label><input id="i-org" name="organization" autocomplete="organization"></div>
+        <div class="field"><label for="i-country">Country</label><input id="i-country" name="country" autocomplete="country-name" value="United States"></div>
+        <h2 class="full" id="need-title">Your project or investment</h2>
+        <div class="field"><label for="i-need" id="need-label">I am</label><select id="i-need" name="need"></select></div>
+        <div class="field"><label for="i-amount" id="amount-label">Amount</label><select id="i-amount" name="amount"><option>Not sure yet</option><option>Under $250,000</option><option>$250,000 to $1 million</option><option>$1 million to $5 million</option><option>$5 million to $25 million</option><option>Over $25 million</option></select></div>
+        <div class="field"><label for="i-place" id="place-label">Location</label><input id="i-place" name="location"></div>
+        <div class="field"><label for="i-time">Timing</label><select id="i-time" name="timing"><option>Just exploring</option><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>More than a year</option></select></div>
+        <div class="field full"><label for="i-msg">Anything else we should know (optional)</label><textarea id="i-msg" name="message" maxlength="1000"></textarea></div>
+        <p class="form-note full">Please do not include bank details, Social Security numbers or other sensitive information.</p>
+        <div class="full"><button class="btn" type="submit">Send Intake <span aria-hidden="true">&rarr;</span></button></div>
+        <p class="form-note full" id="intake-status" role="status">Send Intake opens your email app with your answers ready to send. You can also write to <a href="mailto:info@vitalcm.com">info@vitalcm.com</a>.</p>
+      </form>
+    </div>
+  </section>
+<script src="assets/js/intake.js" defer></script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo-mark">VCM</span><span class="logo-name">Vital Capital Markets</span></a>
+        <p>A boutique, full-service real estate investment firm. Quietly powerful. Purposefully selective.</p>
+      </div>
+      <div><h4>The Firm</h4><ul><li><a href="about.html">About</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="news.html">News</a></li></ul></div>
+      <div><h4>Expertise</h4><ul><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="investors.html">Capital Partners</a></li></ul></div>
+      <div><h4>Private Inquiries</h4><ul><li><a href="mailto:info@vitalcm.com">info@vitalcm.com</a></li><li><a href="contact.html">Request an introduction</a></li><li><a href="intake.html">Client intake</a></li><li><a href="portal.html">Client access</a></li></ul></div>
+    </div>
+    <p class="disclaimer">This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security or investment. Any such offer will be made only through definitive offering documents to qualified investors. Past performance and project valuations are not indicative of future results. Khawar Malik is a licensed Realtor in the State of New Jersey.</p>
+    <div class="footer-bottom"><span>&copy; <span id="year">2026</span> Vital Capital Markets. All rights reserved.</span><span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="mailto:info@vitalcm.com">info@vitalcm.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
