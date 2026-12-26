@@ -78,7 +78,7 @@
   // ---------------------------------------------------------------------------------
   var SCENES = {
 
-    // THE FIRM: two Vitals, from the driver's seat to the capital markets
+    // THE FIRM: capital arrives, finds its site and becomes a neighborhood
     about: function () {
       var bg = g(), sea = g(), land = g(), city = g(), chart = g(), sky = g(), lab = g();
       dotGrid(bg, -900, -600, 2800, 1800, 30);
@@ -88,22 +88,22 @@
         anim(path(d, 'ps-water-line', sea), i * 0.008, 0.08 + i * 0.008, 'draw');
       }
       var coast = 'M486 40 C 462 120, 506 190, 476 260 S 444 380, 474 450 S 506 530, 478 620';
-      anim(path(coast + ' L 1100 620 L 1100 40 Z', 'ps-land', land), 0, 0.06);
+      anim(path(coast + ' L 1900 620 L 1900 40 Z', 'ps-land', land), 0, 0.06);
       anim(path(coast, 'ps-gold-soft', land), 0.02, 0.1, 'draw');
 
-      // 01 Arrival
+      // 01 Reach
       var voyage = path('M70 470 C 150 230, 330 170, 478 262', 'ps-gold', sea);
       anim(voyage, 0.04, 0.18, 'draw');
       anim(circle(70, 470, 5, 'ps-fill-soft', sea), 0.02, 0.05, 'grow');
-      var b1 = board(g(lab), 70, 470); text(-18, 30, 'A NEW BEGINNING', 'ps-label', b1);
+      var b1 = board(g(lab), 70, 470); text(-18, 30, 'INTERNATIONAL CAPITAL', 'ps-label', b1);
       anim(b1, 0.03, 0.07, 'fade', { out: [0.3, 0.36] });
       var trav = g(sea); circle(0, 0, 10, 'ps-halo', trav); circle(0, 0, 4, 'ps-fill-ivory', trav);
       anim(trav, 0.04, 0.18, 'along', { path: voyage, hideEnd: true });
       anim(circle(478, 262, 6, 'ps-fill-gold', land), 0.17, 0.2, 'grow');
-      var b2 = board(g(lab), 478, 262); text(16, 24, 'ARRIVAL · UNITED STATES', 'ps-label', b2);
+      var b2 = board(g(lab), 478, 262); text(16, 24, 'UNITED STATES', 'ps-label', b2);
       anim(b2, 0.17, 0.21, 'fade', { out: [0.34, 0.4] });
 
-      // 02 Hustle: a car service route through the city
+      // 02 Groundwork: a site visit through the city
       var vx = [560, 640, 720, 800, 880, 960], hy = [140, 220, 300, 380, 460, 540];
       vx.forEach(function (x, i) { anim(line(x, 120, x, 560, 'ps-dim', city), 0.2 + i * 0.01, 0.28 + i * 0.01, 'draw'); });
       hy.forEach(function (y, i) { anim(line(530, y, 990, y, 'ps-dim', city), 0.21 + i * 0.01, 0.29 + i * 0.01, 'draw'); });
@@ -121,7 +121,7 @@
       var car = g(city); rect(-9, -5, 18, 10, 'ps-car', car, 2.5); rect(-2, -4, 6, 8, 'ps-car-glass', car, 1);
       anim(car, 0.24, 0.38, 'along', { path: route, rotate: true });
       anim(city, -1, 0, 'fade', { out: [0.42, 0.48], outTo: 0.16 });
-      var b3 = board(g(lab), 560, 110); rect(-8, -22, 214, 30, 'ps-panel', b3, 3); text(6, -2, 'VITAL TRANSPORTATION', 'ps-label-ivory', b3);
+      var b3 = board(g(lab), 560, 110); rect(-8, -22, 122, 30, 'ps-panel', b3, 3); text(6, -2, 'SITE BY SITE', 'ps-label-ivory', b3);
       anim(b3, 0.22, 0.26, 'fade', { out: [0.42, 0.47] });
 
       // 03 Capital: the capital markets
@@ -154,10 +154,10 @@
       var b5 = board(g(lab), 560, 128); text(14, 0, 'VITAL CAPITAL MARKETS', 'ps-label', b5);
       anim(b5, 0.64, 0.68);
 
-      // 05 Legacy
+      // 05 Community
       var b6 = board(g(lab), 60, 96);
-      text(0, 0, 'From the driver’s seat', 'ps-title', b6, 36);
-      text(2, 30, 'FROM THE DRIVER’S SEAT TO THE CAPITAL MARKETS', 'ps-label', b6);
+      text(0, 0, 'From capital to community', 'ps-title', b6, 32);
+      text(2, 30, 'REACH · GROUNDWORK · CAPITAL · BUILDING', 'ps-label', b6);
       anim(b6, 0.82, 0.88);
 
       return {
@@ -320,16 +320,16 @@
       };
     },
 
-    // LEADERSHIP: a network that grows outward from the founder
-    leadership: function () {
+    // OUR TEAM: VCM at the center, directing a network that grows outward
+    team: function () {
       var cx = 500, cy = 300, bg = g(), rings = g(), links = g(), nodes = g(), pulses = g(), lab = g();
       dotGrid(bg, -900, -700, 2800, 2000, 30);
       [150, 250, 340].forEach(function (r, i) { anim(circle(cx, cy, r, 'ps-ring-dash', rings), 0.04 + i * 0.02, 0.12 + i * 0.02); });
       anim(circle(cx, cy, 48, 'ps-node-core', nodes), 0.01, 0.07, 'grow');
       anim(circle(cx, cy, 56, 'ps-gold-soft', nodes), 0.03, 0.1, 'draw');
-      anim(text(cx, cy + 10, 'KM', 'ps-mono', nodes), 0.04, 0.09);
-      var fl = board(g(lab), cx, cy + 56); text(0, 24, 'KHAWAR MALIK · FOUNDER & PRESIDENT', 'ps-label', fl).style.textAnchor = 'middle';
-      anim(fl, 0.05, 0.1);
+      anim(text(cx, cy + 10, 'VCM', 'ps-mono', nodes), 0.04, 0.09);
+      var fl = board(g(lab), cx, cy + 56); text(0, 24, 'STRATEGY · CAPITAL · MANAGEMENT', 'ps-label', fl).style.textAnchor = 'middle';
+      anim(fl, 0.05, 0.1, 'fade', { out: [0.17, 0.21] });
       var spokes = [];
       function nodeAt(r, ang, label, s, gold) {
         var t = (ang - 90) * Math.PI / 180, x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
@@ -341,12 +341,12 @@
         spokes.push([x, y]);
         return [x, y];
       }
-      var pro = [['ARCHITECTS', 315], ['ATTORNEYS', 45], ['ENGINEERS', 135], ['ACCOUNTANTS', 225]];
+      var pro = [['ARCHITECTS', 315], ['LAND USE ATTORNEYS', 45], ['ENGINEERS', 135], ['ACCOUNTANTS', 225]];
       pro.forEach(function (n, i) { nodeAt(150, n[1], n[0], 0.2 + i * 0.03); });
       var cap = [['LENDERS', 290], ['FAMILY OFFICES', 326], ['PROPERTIZE VENTURES', 0, true], ['INSTITUTIONS', 34], ['GULF CAPITAL', 70]];
       var cp = cap.map(function (n, i) { return nodeAt(250, n[1], n[0], 0.4 + i * 0.03, n[2]); });
       for (var i = 0; i < cp.length - 1; i++) anim(line(cp[i][0], cp[i][1], cp[i + 1][0], cp[i + 1][1], 'ps-link-dim', links), 0.54, 0.6, 'draw');
-      var del = [['CONTRACTORS', 110], ['EXPEDITORS', 150], ['BROKERS', 210], ['PROPERTY MANAGERS', 250]];
+      var del = [['CONTRACTORS', 104], ['ZONING & PERMITTING', 140], ['MEDIA', 180], ['BROKERS', 220], ['MANAGEMENT', 256]];
       var dp = del.map(function (n, i) { return nodeAt(250, n[1], n[0], 0.6 + i * 0.03); });
       for (i = 0; i < dp.length - 1; i++) anim(line(dp[i][0], dp[i][1], dp[i + 1][0], dp[i + 1][1], 'ps-link-dim', links), 0.74, 0.79, 'draw');
       for (i = 0; i < 72; i++) {
@@ -359,7 +359,7 @@
       spokes.forEach(function (sp, i) {
         var pd = circle(cx, cy, 3, 'ps-fill-soft', pulses), off = i / spokes.length;
         anim(pd, 0.82, 0.85, 'fn', { fn: function (k, p) {
-          var f = ((p - 0.82) * 6 + off) % 1;
+          var f = 0.24 + 0.76 * (((p - 0.82) * 6 + off) % 1);
           pd.setAttribute('cx', (cx + (sp[0] - cx) * f).toFixed(1));
           pd.setAttribute('cy', (cy + (sp[1] - cy) * f).toFixed(1));
           pd.style.opacity = p < 0.82 ? 0 : k;
@@ -367,7 +367,7 @@
       });
       return {
         bounds: [0, 0.2, 0.4, 0.6, 0.8],
-        cams: [[0, [340, 190, 320, 220]], [0.2, [300, 150, 400, 300]], [0.4, [180, 20, 640, 520]], [0.8, [100, -70, 800, 740]], [1, [100, -70, 800, 740]]]
+        cams: [[0, [340, 190, 320, 220]], [0.2, [300, 150, 400, 300]], [0.4, [180, 20, 640, 520]], [0.8, [100, -100, 800, 780]], [1, [100, -100, 800, 780]]]
       };
     },
 
@@ -519,9 +519,9 @@
       anim(office, 0.45, 0.5);
       var vl = board(g(lab), 884, 200); text(0, -14, 'VCM', 'ps-label', vl).style.textAnchor = 'middle'; anim(vl, 0.46, 0.5);
 
-      // Read personally
+      // Read by the team
       anim(path('M871 180 l 8 8 l 18 -18', 'ps-gold-thick', office), 0.72, 0.78, 'draw');
-      var rl = board(g(lab), 884, 160); text(0, -12, 'READ PERSONALLY', 'ps-label', rl).style.textAnchor = 'middle'; anim(rl, 0.7, 0.75);
+      var rl = board(g(lab), 884, 160); text(0, -12, 'REVIEWED BY OUR TEAM', 'ps-label', rl).style.textAnchor = 'middle'; anim(rl, 0.7, 0.75);
 
       // Respond
       var reply = path('M850 330 C 700 500, 300 500, 170 330', 'ps-gold', back);
