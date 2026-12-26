@@ -1,1039 +1,212 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VCM | Investor Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    :root {
-      --navy: #0a1628;
-      --navy-light: #152238;
-      --white: #ffffff;
-      --platinum: #e8e8e8;
-      --silver: #a8a8a8;
-      --gold: #c9a961;
-      --text-dark: #1a1a1a;
-      --text-light: #f5f5f5;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, sans-serif;
-    }
-    
-    html {
-      scroll-behavior: smooth;
-    }
-    
-    body {
-      font-family: var(--font-sans);
-      background: var(--white);
-      color: var(--text-dark);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--platinum); }
-    ::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 4px; }
-    
-    /* Header */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      padding: 20px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.4s ease;
-      background: transparent;
-    }
-    
-    .header.scrolled {
-      background: var(--navy);
-      padding: 15px 60px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-    }
-    
-    .logo {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--white);
-      text-transform: uppercase;
-    }
-    
-    .nav {
-      display: flex;
-      gap: 40px;
-    }
-    
-    .nav-link {
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 1.5px;
-      color: var(--white);
-      text-decoration: none;
-      text-transform: uppercase;
-      opacity: 0.8;
-      transition: opacity 0.3s;
-      cursor: pointer;
-    }
-    
-    .nav-link:hover {
-      opacity: 1;
-    }
-    
-    /* Hero Section */
-    .hero {
-      height: 100vh;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .hero-content {
-      text-align: center;
-      z-index: 2;
-      padding: 0 20px;
-    }
-    
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(48px, 8vw, 96px);
-      font-weight: 400;
-      color: var(--white);
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      opacity: 0;
-      transform: translateY(40px);
-      animation: fadeUp 1.2s ease forwards 0.3s;
-    }
-    
-    .hero-subtitle {
-      font-size: 14px;
-      font-weight: 300;
-      letter-spacing: 4px;
-      color: var(--silver);
-      text-transform: uppercase;
-      margin-bottom: 60px;
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeUp 1.2s ease forwards 0.6s;
-    }
-    
-    .hero-cta {
-      display: inline-block;
-      padding: 18px 50px;
-      border: 1px solid var(--white);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.4s ease;
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeUp 1.2s ease forwards 0.9s;
-      cursor: pointer;
-    }
-    
-    .hero-cta:hover {
-      background: var(--white);
-      color: var(--navy);
-    }
-    
-    /* Scroll Indicator */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      animation: fadeIn 1s ease forwards 1.5s;
-    }
-    
-    .scroll-text {
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: var(--silver);
-      text-transform: uppercase;
-    }
-    
-    .scroll-line {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, var(--silver), transparent);
-      animation: scrollPulse 2s ease infinite;
-    }
-    
-    @keyframes scrollPulse {
-      0%, 100% { transform: scaleY(1); opacity: 1; }
-      50% { transform: scaleY(0.5); opacity: 0.5; }
-    }
-    
-    /* Building Animation Section */
-    .building-section {
-      min-height: 100vh;
-      background: var(--white);
-      display: flex;
-      align-items: center;
-      padding: 100px 60px;
-      position: relative;
-    }
-    
-    .building-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 100px;
-      max-width: 1400px;
-      margin: 0 auto;
-      align-items: center;
-    }
-    
-    .building-text {
-      opacity: 0;
-      transform: translateX(-50px);
-      transition: all 1s ease;
-    }
-    
-    .building-text.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    
-    .section-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 3px;
-      color: var(--silver);
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(36px, 5vw, 56px);
-      font-weight: 400;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 30px;
-    }
-    
-    .section-desc {
-      font-size: 16px;
-      font-weight: 300;
-      color: var(--silver);
-      line-height: 1.8;
-      max-width: 500px;
-    }
-    
-    /* 3D Building SVG */
-    .building-visual {
-      position: relative;
-      height: 500px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    
-    .building-svg {
-      width: 300px;
-      height: 450px;
-    }
-    
-    .building-floor {
-      fill: var(--navy);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.6s ease;
-    }
-    
-    .building-floor.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    .building-window {
-      fill: var(--gold);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    
-    .building-window.visible {
-      opacity: 0.6;
-    }
-    
-    /* Stats Section */
-    .stats-section {
-      background: var(--navy);
-      padding: 120px 60px;
-    }
-    
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 60px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .stat-item {
-      text-align: center;
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s ease;
-    }
-    
-    .stat-item.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    .stat-number {
-      font-family: var(--font-serif);
-      font-size: 64px;
-      font-weight: 400;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-    
-    .stat-label {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      color: var(--silver);
-      text-transform: uppercase;
-    }
-    
-    /* Portal Section */
-    .portal-section {
-      background: var(--white);
-      padding: 120px 60px;
-    }
-    
-    .portal-header {
-      text-align: center;
-      margin-bottom: 80px;
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 1s ease;
-    }
-    
-    .portal-header.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    /* Login Card */
-    .login-card {
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--white);
-      border: 1px solid var(--platinum);
-      padding: 60px;
-      opacity: 0;
-      transform: translateY(40px) scale(0.95);
-      transition: all 1s ease;
-    }
-    
-    .login-card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    
-    .login-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 400;
-      color: var(--navy);
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    
-    .form-group {
-      margin-bottom: 24px;
-    }
-    
-    .form-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      color: var(--silver);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    
-    .form-input {
-      width: 100%;
-      padding: 16px 0;
-      border: none;
-      border-bottom: 1px solid var(--platinum);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      color: var(--navy);
-      background: transparent;
-      transition: border-color 0.3s;
-    }
-    
-    .form-input:focus {
-      outline: none;
-      border-color: var(--navy);
-    }
-    
-    .form-input::placeholder {
-      color: var(--silver);
-    }
-    
-    .btn-primary {
-      width: 100%;
-      padding: 18px;
-      background: var(--navy);
-      border: none;
-      color: var(--white);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.4s ease;
-      margin-top: 20px;
-    }
-    
-    .btn-primary:hover {
-      background: var(--navy-light);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(10, 22, 40, 0.2);
-    }
-    
-    .login-footer {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 13px;
-      color: var(--silver);
-    }
-    
-    .login-footer a {
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    
-    /* Dashboard (Hidden by default) */
-    .dashboard {
-      display: none;
-      min-height: 100vh;
-      background: var(--white);
-    }
-    
-    .dashboard.active {
-      display: block;
-    }
-    
-    .dashboard-header {
-      background: var(--navy);
-      padding: 20px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    
-    .dashboard-nav {
-      display: flex;
-      gap: 40px;
-    }
-    
-    .dashboard-content {
-      padding: 60px;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-    
-    .welcome-text {
-      margin-bottom: 60px;
-    }
-    
-    .welcome-label {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      color: var(--silver);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    
-    .welcome-title {
-      font-family: var(--font-serif);
-      font-size: 48px;
-      font-weight: 400;
-      color: var(--navy);
-    }
-    
-    /* Stats Cards */
-    .dashboard-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-      margin-bottom: 60px;
-    }
-    
-    .dash-stat-card {
-      padding: 40px;
-      border: 1px solid var(--platinum);
-      transition: all 0.4s ease;
-    }
-    
-    .dash-stat-card:hover {
-      border-color: var(--navy);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-    }
-    
-    .dash-stat-card:first-child {
-      background: var(--navy);
-      border-color: var(--navy);
-    }
-    
-    .dash-stat-card:first-child .dash-stat-value,
-    .dash-stat-card:first-child .dash-stat-label {
-      color: var(--white);
-    }
-    
-    .dash-stat-value {
-      font-family: var(--font-serif);
-      font-size: 36px;
-      font-weight: 400;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    
-    .dash-stat-label {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      color: var(--silver);
-      text-transform: uppercase;
-    }
-    
-    /* Portfolio Table */
-    .portfolio-section {
-      background: var(--white);
-      border: 1px solid var(--platinum);
-      padding: 40px;
-    }
-    
-    .portfolio-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 40px;
-    }
-    
-    .portfolio-title {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      font-weight: 400;
-      color: var(--navy);
-    }
-    
-    .btn-secondary {
-      padding: 14px 30px;
-      background: transparent;
-      border: 1px solid var(--navy);
-      color: var(--navy);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-secondary:hover {
-      background: var(--navy);
-      color: var(--white);
-    }
-    
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    th {
-      text-align: left;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--platinum);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      color: var(--silver);
-      text-transform: uppercase;
-    }
-    
-    td {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--platinum);
-      font-size: 15px;
-      color: var(--navy);
-    }
-    
-    .positive {
-      color: #2e7d32;
-    }
-    
-    /* Footer */
-    .footer {
-      background: var(--navy);
-      padding: 80px 60px;
-      text-align: center;
-    }
-    
-    .footer-logo {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--white);
-      text-transform: uppercase;
-      margin-bottom: 30px;
-    }
-    
-    .footer-text {
-      font-size: 13px;
-      color: var(--silver);
-      margin-bottom: 10px;
-    }
-    
-    .footer-legal {
-      font-size: 11px;
-      color: var(--silver);
-      opacity: 0.6;
-      margin-top: 40px;
-    }
-    
-    /* Animations */
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-    
-    /* Landing Page (shown first) */
-    .landing-page {
-      display: block;
-    }
-    
-    .landing-page.hidden {
-      display: none;
-    }
-    
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .building-container {
-        grid-template-columns: 1fr;
-        gap: 60px;
-      }
-      
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .dashboard-stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .header {
-        padding: 15px 20px;
-      }
-      
-      .nav {
-        display: none;
-      }
-      
-      .hero-title {
-        letter-spacing: 4px;
-      }
-      
-      .building-section,
-      .stats-section,
-      .portal-section {
-        padding: 80px 20px;
-      }
-      
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      
-      .dashboard-stats {
-        grid-template-columns: 1fr;
-      }
-      
-      .login-card {
-        padding: 40px 30px;
-      }
-      
-      .dashboard-content {
-        padding: 30px 20px;
-      }
-    }
-
-    /* 3D Perspective Effects */
-    .perspective-container {
-      perspective: 1000px;
-    }
-    
-    .float-animation {
-      animation: float 6s ease-in-out infinite;
-    }
-    
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotateX(0); }
-      50% { transform: translateY(-20px) rotateX(2deg); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.vitalcm.com/">
+  <meta property="og:url" content="https://www.vitalcm.com/">
+  <meta property="og:image" content="https://www.vitalcm.com/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Vital Capital Markets | Boutique Real Estate Investment Firm</title>
+  <meta name="description" content="Vital Capital Markets (VCM) is a boutique, full-service real estate investment firm: ground-up development, capital advisory, syndication, leasing and sales.">
+  <meta property="og:title" content="Vital Capital Markets">
+  <meta property="og:description" content="Quietly powerful. Purposefully selective. A boutique, full-service real estate investment firm.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vital Capital Markets","url":"https://www.vitalcm.com/","email":"info@vitalcm.com","founder":{"@type":"Person","name":"Khawar Malik"}}</script>
 </head>
 <body>
-  <!-- Landing Page -->
-  <div class="landing-page" id="landingPage">
-    <!-- Header -->
-    <header class="header" id="header">
-      <div class="logo">Vital Capital</div>
-      <nav class="nav">
-        <a class="nav-link" onclick="scrollToSection('about')">About</a>
-        <a class="nav-link" onclick="scrollToSection('approach')">Approach</a>
-        <a class="nav-link" onclick="scrollToSection('portal')">Investor Portal</a>
-        <a class="nav-link" onclick="scrollToSection('contact')">Contact</a>
-      </nav>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1 class="hero-title">Vital Capital</h1>
-        <p class="hero-subtitle">Commercial Real Estate Investment</p>
-        <a class="hero-cta" onclick="scrollToSection('portal')">Access Portal</a>
-      </div>
-      <div class="scroll-indicator">
-        <span class="scroll-text">Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- Building Section -->
-    <section class="building-section" id="about">
-      <div class="building-container">
-        <div class="building-text" id="buildingText">
-          <p class="section-label">Our Approach</p>
-          <h2 class="section-title">Building Lasting Value</h2>
-          <p class="section-desc">
-            We identify, acquire, and manage premium commercial real estate assets with a focus on long-term value creation. Our disciplined investment approach combines rigorous analysis with deep market expertise.
-          </p>
-        </div>
-        <div class="building-visual perspective-container">
-          <svg class="building-svg float-animation" viewBox="0 0 300 450">
-            <!-- Building Base -->
-            <rect class="building-floor" id="floor1" x="50" y="400" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor2" x="50" y="355" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor3" x="50" y="310" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor4" x="50" y="265" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor5" x="50" y="220" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor6" x="50" y="175" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor7" x="50" y="130" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor8" x="50" y="85" width="200" height="40" rx="2"/>
-            <rect class="building-floor" id="floor9" x="60" y="45" width="180" height="35" rx="2"/>
-            <rect class="building-floor" id="floor10" x="70" y="10" width="160" height="30" rx="2"/>
-            
-            <!-- Windows -->
-            <rect class="building-window" id="win1" x="70" y="408" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win2" x="110" y="408" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win3" x="150" y="408" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win4" x="190" y="408" width="25" height="20" rx="1"/>
-            
-            <rect class="building-window" id="win5" x="70" y="363" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win6" x="110" y="363" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win7" x="150" y="363" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win8" x="190" y="363" width="25" height="20" rx="1"/>
-            
-            <rect class="building-window" id="win9" x="70" y="318" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win10" x="110" y="318" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win11" x="150" y="318" width="25" height="20" rx="1"/>
-            <rect class="building-window" id="win12" x="190" y="318" width="25" height="20" rx="1"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section" id="approach">
-      <div class="stats-grid">
-        <div class="stat-item" id="stat1">
-          <div class="stat-number">$250M+</div>
-          <div class="stat-label">Assets Under Management</div>
-        </div>
-        <div class="stat-item" id="stat2">
-          <div class="stat-number">18%</div>
-          <div class="stat-label">Average IRR</div>
-        </div>
-        <div class="stat-item" id="stat3">
-          <div class="stat-number">12</div>
-          <div class="stat-label">Active Investments</div>
-        </div>
-        <div class="stat-item" id="stat4">
-          <div class="stat-number">150+</div>
-          <div class="stat-label">Limited Partners</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portal Section -->
-    <section class="portal-section" id="portal">
-      <div class="portal-header" id="portalHeader">
-        <p class="section-label">Investor Access</p>
-        <h2 class="section-title">Secure Portal</h2>
-      </div>
-      
-      <div class="login-card" id="loginCard">
-        <h3 class="login-title">Sign In</h3>
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password">
-        </div>
-        <button class="btn-primary" onclick="handleLogin()">Access Portal</button>
-        <p class="login-footer">
-          New investor? <a href="#" onclick="showRegister()">Request Access</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer" id="contact">
-      <div class="footer-logo">Vital Capital Markets</div>
-      <p class="footer-text">New York | Los Angeles | Dallas</p>
-      <p class="footer-text">investors@vitalcm.com</p>
-      <p class="footer-legal">© 2026 Vital Capital Markets LLC. All rights reserved. This is not an offer to sell securities.</p>
-    </footer>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Vital Capital Markets home"><span class="logo-mark">VCM</span><span class="logo-name">Vital Capital Markets</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="about.html">The Firm</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+        <li><a href="investors.html">Capital Partners</a></li>
+        <li><a href="news.html">News</a></li>
+        <li class="mobile-only"><a href="contact.html">Private Inquiries</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="contact.html">Private Inquiries</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
+</header>
 
-  <!-- Dashboard (Hidden by default) -->
-  <div class="dashboard" id="dashboard">
-    <header class="dashboard-header">
-      <div class="logo">Vital Capital</div>
-      <nav class="dashboard-nav">
-        <a class="nav-link" onclick="showDashSection('overview')">Overview</a>
-        <a class="nav-link" onclick="showDashSection('portfolio')">Portfolio</a>
-        <a class="nav-link" onclick="showDashSection('opportunities')">Opportunities</a>
-        <a class="nav-link" onclick="showDashSection('documents')">Documents</a>
-        <a class="nav-link" onclick="handleLogout()">Sign Out</a>
-      </nav>
-    </header>
-    
-    <div class="dashboard-content">
-      <div class="welcome-text">
-        <p class="welcome-label">Welcome back</p>
-        <h1 class="welcome-title" id="welcomeName">Investor</h1>
+<main id="main">
+  <section class="scene" data-scene-section aria-label="From land to neighborhood">
+    <div class="scene-sticky">
+      <div class="wrap scene-head">
+        <h1>Quietly powerful. <em>Purposefully</em> selective.</h1>
+        <p class="scene-hint" aria-hidden="true">Scroll to watch land become a neighborhood <span>&darr;</span></p>
       </div>
-      
-      <div class="dashboard-stats">
-        <div class="dash-stat-card">
-          <div class="dash-stat-value">$250,000</div>
-          <div class="dash-stat-label">Total Invested</div>
-        </div>
-        <div class="dash-stat-card">
-          <div class="dash-stat-value">$299,500</div>
-          <div class="dash-stat-label">Current Value</div>
-        </div>
-        <div class="dash-stat-card">
-          <div class="dash-stat-value">+19.8%</div>
-          <div class="dash-stat-label">Total Return</div>
-        </div>
-        <div class="dash-stat-card">
-          <div class="dash-stat-value">$26,750</div>
-          <div class="dash-stat-label">Distributions</div>
-        </div>
-      </div>
-      
-      <div class="portfolio-section">
-        <div class="portfolio-header">
-          <h2 class="portfolio-title">Active Investments</h2>
-          <button class="btn-secondary">View Opportunities</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Type</th>
-              <th>Invested</th>
-              <th>Current Value</th>
-              <th>Return</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Logistics Hub — Atlanta</td>
-              <td>Industrial</td>
-              <td>$150,000</td>
-              <td>$187,500</td>
-              <td class="positive">+25.0%</td>
-            </tr>
-            <tr>
-              <td>Office Complex — Denver</td>
-              <td>Office</td>
-              <td>$100,000</td>
-              <td>$112,000</td>
-              <td class="positive">+12.0%</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="scene-art" data-scene></div>
+      <div class="wrap scene-foot">
+        <ol class="scene-steps">
+          <li class="active"><h3><span>01</span>Land</h3><p>Every district begins with ground and a question: what should this place become? We start with the site, the market and the numbers, and we note what is worth keeping.</p></li>
+          <li><h3><span>02</span>Approvals</h3><p>Parcels, zoning and a plan that puts homes, work, shops and parks within an easy walk of each other, approved early and carefully.</p></li>
+          <li><h3><span>03</span>Capital</h3><p>Capital is the frame. Streets go in first, then debt and equity structured to carry every building through to completion.</p></li>
+          <li><h3><span>04</span>Execution</h3><p>Green roofs, solar arrays and courtyards. Mixed-income homes, a market hall and offices, built to institutional standards.</p></li>
+          <li><h3><span>05</span>Neighborhood</h3><p>Protected bike lanes, transit, tree-lined streets and a park with its mature trees kept. Walkable places hold their value, for investors and for the community.</p></li>
+        </ol>
+        <p class="scene-caption" aria-live="polite">Every district begins with ground and a question: what should this place become? We start with the site, the market and the numbers, and we note what is worth keeping.</p>
       </div>
     </div>
+  </section>
+
+  <section class="section section-dark intro">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">From Land to Neighborhood</p>
+        <h2 class="reveal">How we build walkable, lasting places.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">A boutique, full-service real estate investment firm. Ground-up development, capital advisory, syndication, leasing and sales for a small circle of partners, from Jersey City to the Gulf.</p>
+        <div class="hero-actions">
+          <a class="btn" href="contact.html">Request an Introduction <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="portfolio.html">Selected Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="wrap letter">
+      <!-- Replace with <img class="portrait" src="assets/img/khawar-malik.jpg" alt="Khawar Malik"> -->
+      <div class="portrait reveal" aria-hidden="true">KM</div>
+      <div class="reveal">
+        <p class="eyebrow">A Personal Note</p>
+        <div class="letter-body">
+          <p>Vital Capital Markets is named in honor of my late father. When he immigrated to the United States, he worked for a car service called Vital Transportation. His hustle is the foundation this firm is built on. <a class="letter-link" href="about.html#our-name">The story behind our name</a></p>
+          <p>I started the firm with a simple conviction: real estate done well should create lasting value for investors and for the people who live and work around it.</p>
+          <p>We are deliberately small. We take on a limited number of mandates, and I stay personally involved in each one, from the first conversation about capital to the closing table. Our partners know who they are calling, and they know we will answer.</p>
+          <p>If you have a project, a property or capital that deserves careful attention, I would welcome the conversation.</p>
+        </div>
+        <p class="signature">Khawar Malik</p>
+        <p class="role">Founder &amp; President &middot; Vital Capital Markets</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Selected Work</p>
+          <h2 class="reveal">A few of the places we've helped shape.</h2>
+        </div>
+        <p class="reveal"><a class="link-arrow" href="portfolio.html">View the portfolio <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="projects">
+        <article class="project feature reveal">
+          <div class="project-media"><img src="assets/img/projects/waco.jpg" alt="Aerial rendering of a ballpark district beside the river in Waco, Texas" width="1600" height="1033" loading="lazy"><span class="project-tag">Capital Advisory</span></div>
+          <div class="project-body">
+            <p class="project-loc">Waco, Texas</p>
+            <h3>Sports-Anchored Mixed-Use Initiative</h3>
+            <p>Together with Propertize Ventures, VCM is leading a $2 billion initiative to turn underserved, mid-sized American cities into thriving destinations, with world-class architecture, sustainable design and community-first planning.</p>
+            <div class="project-meta"><div>Valuation<strong>$2 Billion</strong></div><div>Role<strong>Middle East Capital Advisor</strong></div></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-media"><img src="assets/img/projects/golden-100.jpg" alt="Rendering of the 12-story Golden 100 building in Jersey City" width="1200" height="793" loading="lazy"><span class="project-tag">Advisory</span></div>
+          <div class="project-body">
+            <p class="project-loc">Jersey City, NJ</p>
+            <h3>Golden 100</h3>
+            <p>A 12-story mixed-use tower with 129 residences, about 29,000 sq ft of retail and over 55,000 sq ft of self-storage.</p>
+            <div class="project-meta"><div>Post-construction value<strong>$185MM</strong></div></div>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-media"><img src="assets/img/projects/veridian-jc.jpg" alt="Rendering of Veridian JC, a multifamily building in Jersey City" width="1200" height="675" loading="lazy"><span class="project-tag">Development &middot; QOZ</span></div>
+          <div class="project-body">
+            <p class="project-loc">Jersey City, NJ</p>
+            <h3>Veridian JC</h3>
+            <p>A 12-unit luxury multifamily building in a Qualified Opportunity Zone, developed by VCM. Every unit has two bedrooms and two baths.</p>
+            <div class="project-meta"><div>Exit<strong>$9.5MM</strong></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="wrap split">
+      <div class="sticky">
+        <p class="eyebrow reveal">How We Can Help</p>
+        <h2 class="reveal">Considered counsel, at every stage.</h2>
+        <p class="muted reveal">And if what you need isn't listed here, ask anyway.</p>
+      </div>
+      <div class="rows service-list stagger">
+        <a class="row" href="services.html#capital"><h3>Debt &amp; Equity Placement</h3><p>Capital stacks that fit the asset and the plan.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#cross-border"><h3>Middle East Capital Advisory</h3><p>A trusted bridge between Gulf investors and U.S. real estate.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#development"><h3>Ground-Up Development</h3><p>Mixed-use, multifamily and luxury residential, from land to keys.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#entitlements"><h3>Zoning &amp; Approvals</h3><p>Zoning, architectural approvals, permits and expediting.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#transactions"><h3>Acquisitions &amp; Sales</h3><p>Quiet, well-run processes on both sides of a deal.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#syndication"><h3>Syndication</h3><p>Curated co-investment opportunities for qualified partners.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#leasing"><h3>Leasing</h3><p>Residential and commercial leasing that builds stable income.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#ppp"><h3>Public Private Partnerships</h3><p>Working with public agencies on projects that serve the community.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="row" href="services.html#advisory"><h3>Strategic Advisory</h3><p>Feasibility, structuring and Opportunity Zone strategy.</p><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink2">
+    <div class="wrap">
+      <p class="eyebrow reveal">Our Philosophy</p>
+      <p class="quote reveal">We measure success by what a project leaves behind: <em>economically powerful, socially transformative</em> and built to endure.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">In the News</p>
+          <h2 class="reveal">Recent announcements.</h2>
+        </div>
+        <p class="reveal"><a class="link-arrow" href="news.html">All news <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="news-list stagger">
+        <a class="news-item" href="news.html"><span class="news-cat">Appointment</span><h3>Propertize Ventures appoints Khawar Malik as Middle East Capital Advisor to lead a sports-anchored real estate capital initiative</h3><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="news-item" href="news.html"><span class="news-cat">Development</span><h3>Jersey City developer to build affordable, workforce housing for local heroes</h3><span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark cta-band">
+    <div class="wrap">
+      <p class="eyebrow reveal">By Introduction</p>
+      <h2 class="reveal">Most of our relationships begin with an introduction. Yours can begin here.</h2>
+      <p class="lead reveal">Every inquiry is read personally and held in confidence.</p>
+      <div class="reveal"><a class="btn" href="contact.html">Request an Introduction <span aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo-mark">VCM</span><span class="logo-name">Vital Capital Markets</span></a>
+        <p>A boutique, full-service real estate investment firm. Quietly powerful. Purposefully selective.</p>
+      </div>
+      <div><h4>The Firm</h4><ul><li><a href="about.html">About</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="news.html">News</a></li></ul></div>
+      <div><h4>Expertise</h4><ul><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="investors.html">Capital Partners</a></li></ul></div>
+      <div><h4>Private Inquiries</h4><ul><li><a href="mailto:info@vitalcm.com">info@vitalcm.com</a></li><li><a href="contact.html">Request an introduction</a></li></ul></div>
+    </div>
+    <p class="disclaimer">This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security or investment. Any such offer will be made only through definitive offering documents to qualified investors. Past performance and project valuations are not indicative of future results. Khawar Malik is a licensed Realtor in the State of New Jersey.</p>
+    <div class="footer-bottom"><span>&copy; <span id="year">2026</span> Vital Capital Markets. All rights reserved.</span><span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="mailto:info@vitalcm.com">info@vitalcm.com</a></span></div>
   </div>
-
-  <script>
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-      
-      // Trigger scroll animations
-      animateOnScroll();
-    });
-
-    // Scroll animations
-    function animateOnScroll() {
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-      
-      // Building text
-      const buildingText = document.getElementById('buildingText');
-      if (buildingText.getBoundingClientRect().top < windowHeight * 0.8) {
-        buildingText.classList.add('visible');
-      }
-      
-      // Building floors - animate based on scroll
-      const floors = document.querySelectorAll('.building-floor');
-      const windows = document.querySelectorAll('.building-window');
-      const buildingSection = document.querySelector('.building-section');
-      const buildingRect = buildingSection.getBoundingClientRect();
-      
-      if (buildingRect.top < windowHeight * 0.5) {
-        const progress = Math.min(1, (windowHeight * 0.5 - buildingRect.top) / (windowHeight * 0.5));
-        const floorsToShow = Math.floor(progress * floors.length);
-        
-        floors.forEach((floor, i) => {
-          if (i < floorsToShow) {
-            setTimeout(() => floor.classList.add('visible'), i * 50);
-          }
-        });
-        
-        const windowsToShow = Math.floor(progress * windows.length);
-        windows.forEach((win, i) => {
-          if (i < windowsToShow) {
-            setTimeout(() => win.classList.add('visible'), i * 30);
-          }
-        });
-      }
-      
-      // Stats
-      const stats = document.querySelectorAll('.stat-item');
-      stats.forEach((stat, i) => {
-        if (stat.getBoundingClientRect().top < windowHeight * 0.85) {
-          setTimeout(() => stat.classList.add('visible'), i * 150);
-        }
-      });
-      
-      // Portal section
-      const portalHeader = document.getElementById('portalHeader');
-      const loginCard = document.getElementById('loginCard');
-      
-      if (portalHeader.getBoundingClientRect().top < windowHeight * 0.8) {
-        portalHeader.classList.add('visible');
-        setTimeout(() => loginCard.classList.add('visible'), 300);
-      }
-    }
-
-    // Smooth scroll to section
-    function scrollToSection(sectionId) {
-      const section = document.getElementById(sectionId);
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Login handling
-    function handleLogin() {
-      const email = document.getElementById('loginEmail').value;
-      const password = document.getElementById('loginPassword').value;
-      
-      if (email && password) {
-        document.getElementById('landingPage').classList.add('hidden');
-        document.getElementById('dashboard').classList.add('active');
-        
-        const name = email.split('@')[0];
-        document.getElementById('welcomeName').textContent = name.charAt(0).toUpperCase() + name.slice(1);
-        
-        window.scrollTo(0, 0);
-      } else {
-        alert('Please enter your email and password');
-      }
-    }
-
-    function handleLogout() {
-      document.getElementById('dashboard').classList.remove('active');
-      document.getElementById('landingPage').classList.remove('hidden');
-      document.getElementById('loginEmail').value = '';
-      document.getElementById('loginPassword').value = '';
-      window.scrollTo(0, 0);
-    }
-
-    function showRegister() {
-      alert('Please contact our investor relations team at investors@vitalcm.com to request access.');
-    }
-
-    function showDashSection(section) {
-      // For demo purposes
-      alert('Navigating to ' + section + ' section');
-    }
-
-    // Enter key login
-    document.getElementById('loginPassword').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') handleLogin();
-    });
-
-    // Initial animation trigger
-    setTimeout(animateOnScroll, 500);
-  </script>
+</footer>
+<script src="assets/js/scene.js" defer></script>
 </body>
 </html>
